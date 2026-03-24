@@ -1,0 +1,17 @@
+<h3>Login sahifasi</h3>
+<h3>
+<form method="POST">
+    {% csrf_token %}
+    <label for="username">Foydalanuvchi nomi:</label>
+    <input type="text" id="username" name="username">
+    <label for="password">Parol:</label>
+    <input type="text" id="password" name="password">
+    <label for="repassword">Parolni qayta kiriting:</label>
+    <input type="text" id="repassword" name="repassword">
+    <button>Kirish</button>
+
+    {% if error %}<br><br><p style="color:red;">{{ error }}</p>{% endif %}
+    <br>
+    <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+</form>
+</h3>

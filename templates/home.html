@@ -1,0 +1,58 @@
+<h1>Bosh sahifa Foydalauvchi nomi:{{ request.user }}</h1>
+<h3>
+    <a href="{% url 'logout' %}">Chiqish</a>
+</h3>
+<hr>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="Maqola nomi" required>
+    <input type="text" name="context" placeholder="Batafsil">
+    <select name="tags">
+        {% for tag in tags %}
+        <option value="{{ tag.id }}">{{ tag }}</option>
+        {% endfor %}
+    </select>
+    <button>Qoshish</button>
+    <br>
+    <br>
+</form>
+{% for article in articles %}
+<h3>{{ forloop.counter }}. Nomi: {{ article.title }}</h3>
+<h3></h3>
+<h3>Ega: {{ article.author }}</h3>
+<button>
+    <a href="{% url 'article-details' article.slug %}">Slug: {{ article.slug }}</a>
+</button>
+<button>
+    <a href="{% url 'edit' article.pk %}">O'zgartirish</a>
+</button>
+<button>
+    <a href="{% url 'delete' article.pk %}">O'chirish</a>
+</button>
+{% endfor %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

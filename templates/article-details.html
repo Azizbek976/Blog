@@ -1,0 +1,10 @@
+<h1>Bosh sahifa Foydalauvchi nomi:{{ request.user }}</h1>
+<h3>
+<h3>Nomi: {{ article.title }}</h3>
+<h3>Batafsil: {{ article.context }}</h3>
+<h3>Teg: {{ article.tags }}</h3>
+<h3>Qo'shilgan vaqti: {{ article.created_at }}</h3>
+<h3>Ega: {{ article.author }}</h3>
+<button>
+    <a href="{% url 'home' %}">Ortga qaytish</a>
+</button>

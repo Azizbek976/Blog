@@ -1,0 +1,14 @@
+<h3>O'zgartirish oynasi</h3>
+<h3>
+<form method="POST">
+  {% csrf_token %}
+  <label for="title">Nomi:</label>
+  <input type="text" id="title" value="{{ article.title }}" name="title">
+  <label for="context">Batafsil:</label>
+  <input type="text" id="context" value="{{ article.context }}" name="context">
+  <button>Tasdiqlash</button>
+  <button>
+    <a href="{% url 'home' %}">Bekor qilish</a>
+  </button>
+</form>
+</h3>
